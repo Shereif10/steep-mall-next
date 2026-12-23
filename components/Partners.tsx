@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/base";
 import type { Content } from "@/lib/content";
 
 type Logo = { file: string; alt: string; w: number; h: number; small?: boolean };
@@ -17,7 +18,7 @@ const Logos = ({ logos, className }: { logos: Logo[]; className: string }) => (
   <ul className={className}>
     {logos.map((l) => (
       <li key={l.file}>
-        <img className={l.small ? "cr em" : "cr"} src={`/img/partners/${l.file}-cream.webp`} alt={l.alt} width={l.w} height={l.h} decoding="async" />
+        <img className={l.small ? "cr em" : "cr"} src={`${BASE}/img/partners/${l.file}-cream.webp`} alt={l.alt} width={l.w} height={l.h} decoding="async" />
       </li>
     ))}
   </ul>
