@@ -1,7 +1,15 @@
 /* Gail Rock, the accent face of the identity: the web address and small labels only, regular weight, capitals, tracking +100 */
 @font-face{font-family:"Gail Rock";src:url(/fonts/gail-rock.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--sans:var(--font-archivo),var(--font-plex);--accent:"Gail Rock",var(--sans),system-ui,sans-serif;--cream:#EDE7D1;--paper:#F6F2E6;--rust:#986045;--deep:#89463C;--slate:#3E596D;--ink:#2B2522;--pad:max(4vw,22px)}
-[dir=rtl]{--accent:"Gail Rock",var(--font-plex),var(--font-archivo),system-ui,sans-serif}
+/* IBM Plex Sans Arabic, Arabic letters only (numbers and Latin stay in Archivo). Arabic letters are drawn smaller than Latin ones
+   at the same size, so they are scaled here, once: every size in this file then reads the same in both languages.
+   The label face goes with the small capitals of the English page, which look bigger still. */
+@font-face{font-family:"Plex Arabic";src:url(/fonts/plex-arabic-300.woff2) format("woff2");font-weight:300;font-display:swap;size-adjust:112%;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(/fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;size-adjust:112%;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(/fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap;size-adjust:112%;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(/fonts/plex-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;size-adjust:112%;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic";src:url(/fonts/plex-arabic-700.woff2) format("woff2");font-weight:700;font-display:swap;size-adjust:112%;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic Label";src:url(/fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap;size-adjust:136%;unicode-range:U+0600-06FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+:root{--sans:"Plex Arabic",var(--font-archivo);--accent:"Gail Rock",var(--sans),system-ui,sans-serif;--cream:#EDE7D1;--paper:#F6F2E6;--rust:#986045;--deep:#89463C;--slate:#3E596D;--ink:#2B2522;--pad:max(4vw,22px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px;overflow-x:clip}
 body{margin:0;background:#EDE7D1;color:var(--cream);font:400 17px/1.55 var(--sans),system-ui,sans-serif;overflow-x:clip}
@@ -325,16 +333,6 @@ html:not(.sm) header.over::after{opacity:1}
 @media(max-aspect-ratio:9/10){#hero .sub{top:calc(84px + 5vh);bottom:auto}#hero .sub::before{display:none}}
 /* small screens: short point names, each on a fixed side so none sit on another */
 @media(max-width:900px),(max-height:500px){#dots .hs span{font-size:0;letter-spacing:0;margin-left:30px;padding:4px 9px}#dots .hs span::after{content:attr(data-s);font-size:10px;letter-spacing:.08em}#dots .dot.flip .hs span{margin:0 30px 0 0}}
-/* Arabic: right to left, brand type rules (no tracking on Arabic, SemiBold key words, slightly larger) */
-:where([dir=rtl]) *{letter-spacing:0!important;text-transform:none!important}
-:where([dir=rtl]) .mono,:where([dir=rtl]) label,:where([dir=rtl]) .dot span{font-weight:500;font-size:calc(1em + 1px)}
-:where([dir=rtl]) h2 b,:where([dir=rtl]) h3 b,:where([dir=rtl]) .hl b{font-weight:600}
-:where([dir=rtl]) .lede,:where([dir=rtl]) .ct p{font-size:1.06em;line-height:1.75}
-:where([dir=rtl]) #hero .sub{left:auto;right:var(--pad);text-align:right}
-:where([dir=rtl]) #hero .sub::before{inset:-46px calc(-1.4*var(--pad)) -90px -70px}
-:where([dir=rtl]) #hero .cue{right:auto;left:var(--pad)}
-:where([dir=rtl]) .ct .mono[lang=en]{letter-spacing:.1em!important;text-transform:uppercase!important}
-:where([dir=rtl]) header .hot{white-space:nowrap}
 /* levels */
 @media(min-aspect-ratio:9/10){
   #spaces .in{grid-template-columns:minmax(0,1fr);justify-items:end;align-content:center;gap:34px;padding-right:var(--pad)}
@@ -367,8 +365,28 @@ html:not(.sm) header.over::after{opacity:1}
 @media(max-height:500px) and (orientation:landscape){#ridge .bi{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}#ridge .facts li{flex-basis:30%;padding-top:8px}.list a{min-height:64px}}
 
 @media (prefers-reduced-motion:reduce){.dot b::after,#hero .cue svg{animation:none}}
-/* Arabic: the levels stay on the dark side of the picture, arrows point the way the text reads */
+
+/* ---------- Arabic ----------
+   sizes come from the shared rules above; only direction, line height and the masks around the words change */
+[dir=rtl]{--accent:"Plex Arabic Label",var(--font-archivo),system-ui,sans-serif}
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] .mono,[dir=rtl] label,[dir=rtl] .dot span{font-weight:500}
+[dir=rtl] .ct .mono[lang=en]{font-family:"Gail Rock",sans-serif;font-weight:400;letter-spacing:.1em!important;text-align:right}
+[dir=rtl] h2,[dir=rtl] #hero .hl{line-height:1.22!important}
+[dir=rtl] h3,[dir=rtl] .dot i strong{line-height:1.3}
+/* room for the dots above and the tails below the letters */
+[dir=rtl] .w{padding:.2em .06em .3em;margin:-.2em -.06em -.3em}
+[dir=rtl] #hero .sub{left:auto;right:var(--pad);text-align:right}
+[dir=rtl] #hero .sub::before{inset:-46px calc(-1.4*var(--pad)) -90px -70px}
+/* the levels stay on the dark side of the picture, arrows point the way the text reads */
 @media(min-aspect-ratio:9/10){[dir=rtl] #spaces .in{justify-items:start}}
 [dir=rtl] .arr svg,[dir=rtl] .go:not(.solid) svg{scale:-1 1}
-[dir=rtl] .ct .mono[lang=en]{text-align:right}
 [dir=rtl] select{background-position:17px 50%,22px 50%;padding-left:40px;padding-right:18px}
+[dir=rtl] #location h2 b,[dir=rtl] #spaces h2 b,[dir=rtl] #contact h2 b{display:block}
+[dir=rtl] .lede,[dir=rtl] .sub2{text-wrap:pretty}
+@media(min-aspect-ratio:9/10){[dir=rtl] #location .lede{max-width:25em}[dir=rtl] #location .facts{max-width:560px}}
+/* the mirror image of what the English page has on its right side */
+[dir=rtl] .ch .facts li{padding-right:0;padding-left:22px}
+[dir=rtl] .bro .cover{margin-right:24px;box-shadow:-12px 12px 0 -1px var(--cream),-13px 13px 0 -1px rgba(43,37,34,.6),-24px 24px 0 -2px var(--cream),0 40px 80px rgba(0,0,0,.5)}
+@media(max-width:800px){[dir=rtl] .bro .cover{margin-right:0}}
+@media(min-width:901px){[dir=rtl] .pg>div+div{border-left:0;border-right:1px solid rgba(237,231,209,.18)}}

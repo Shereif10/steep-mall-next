@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { content, langs, type Lang } from "@/lib/content";
 import "../globals.css";
 
-/* no metric fallbacks: a fallback sits before the Arabic face in the font list and would take its letters */
-const archivo = Archivo({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-archivo", adjustFontFallback: false });
-const plex = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["300", "400", "500", "600", "700"], variable: "--font-plex", adjustFontFallback: false, preload: false });
+/* the Arabic face is in globals.css: it needs its own size */
+const archivo = Archivo({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-archivo" });
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -23,7 +22,7 @@ export default async function RootLayout({ children, params }: Props & { childre
   const { lang } = await params;
   /* class "js" keeps the page behind the opening screen until the pictures are in; the experience removes it */
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`js ${archivo.variable} ${plex.variable}`} suppressHydrationWarning>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`js ${archivo.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
